@@ -1,0 +1,51 @@
+{% extends "core/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="grid">
+  <article>
+    <header>Patients</header>
+    <h3>{{ counts.patients }}</h3>
+    <footer><a href="/patients/">Manage</a></footer>
+  </article>
+  <article>
+    <header>Doctors</header>
+    <h3>{{ counts.doctors }}</h3>
+    <footer><a href="/doctors/">Manage</a></footer>
+  </article>
+  <article>
+    <header>Appointments</header>
+    <h3>{{ counts.appointments }}</h3>
+    <footer><a href="/appointments/">Manage</a></footer>
+  </article>
+  <article>
+    <header>Invoices</header>
+    <h3>{{ counts.invoices }}</h3>
+    <footer><a href="/invoices/">Manage</a></footer>
+  </article>
+</div>
+
+<h3>Upcoming Appointments</h3>
+<table>
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>Patient</th>
+      <th>Doctor</th>
+      <th>Reason</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for a in upcoming_appointments %}
+    <tr>
+      <td>{{ a.start_time }}</td>
+      <td>{{ a.patient }}</td>
+      <td>{{ a.doctor }}</td>
+      <td>{{ a.reason }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="4">No upcoming appointments.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

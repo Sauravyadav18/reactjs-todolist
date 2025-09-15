@@ -1,0 +1,29 @@
+{% extends "core/base.html" %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<h2>Doctors</h2>
+<a role="button" href="/doctors/new/">New Doctor</a>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Specialty</th>
+      <th>Email</th>
+      <th>Phone</th>
+      <th class="actions">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in doctors %}
+    <tr>
+      <td>{{ d.first_name }} {{ d.last_name }}</td>
+      <td>{{ d.specialty }}</td>
+      <td>{{ d.email }}</td>
+      <td>{{ d.phone }}</td>
+      <td class="actions"><a href="/doctors/{{ d.id }}/edit/">Edit</a></td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No doctors yet.</td></tr>
+    {% endfor %}
+  </tbody>
+{% endblock %}

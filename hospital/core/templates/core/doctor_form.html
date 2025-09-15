@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+{% block title %}Doctor{% endblock %}
+{% block content %}
+<h2>Doctor</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="grid">
+    <label>First Name
+      <input type="text" name="first_name" value="{{ doctor.first_name|default:'' }}" required />
+    </label>
+    <label>Last Name
+      <input type="text" name="last_name" value="{{ doctor.last_name|default:'' }}" required />
+    </label>
+  </div>
+  <div class="grid">
+    <label>Specialty
+      <input type="text" name="specialty" value="{{ doctor.specialty|default:'' }}" required />
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ doctor.email|default:'' }}" />
+    </label>
+  </div>
+  <label>Phone
+    <input type="text" name="phone" value="{{ doctor.phone|default:'' }}" />
+  </label>
+  <button type="submit">Save</button>
+  <a role="button" href="/doctors/" class="secondary">Cancel</a>
+{% endblock %}
