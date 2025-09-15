@@ -1,0 +1,48 @@
+{% extends "core/base.html" %}
+{% block title %}Patient{% endblock %}
+{% block content %}
+<h2>Patient</h2>
+<form method="post">
+  {% csrf_token %}
+  <div class="grid">
+    <label>First Name
+      <input type="text" name="first_name" value="{{ patient.first_name|default:'' }}" required />
+    </label>
+    <label>Last Name
+      <input type="text" name="last_name" value="{{ patient.last_name|default:'' }}" required />
+    </label>
+  </div>
+  <div class="grid">
+    <label>Date of Birth
+      <input type="date" name="date_of_birth" value="{{ patient.date_of_birth|date:'Y-m-d' }}" required />
+    </label>
+    <label>Gender
+      <select name="gender">
+        <option value="male" {% if patient.gender == 'male' %}selected{% endif %}>Male</option>
+        <option value="female" {% if patient.gender == 'female' %}selected{% endif %}>Female</option>
+        <option value="other" {% if patient.gender == 'other' %}selected{% endif %}>Other</option>
+      </select>
+    </label>
+  </div>
+  <div class="grid">
+    <label>Phone
+      <input type="text" name="phone" value="{{ patient.phone|default:'' }}" />
+    </label>
+    <label>Email
+      <input type="email" name="email" value="{{ patient.email|default:'' }}" />
+    </label>
+  </div>
+  <label>Address
+    <textarea name="address">{{ patient.address|default:'' }}</textarea>
+  </label>
+  <div class="grid">
+    <label>Emergency Contact Name
+      <input type="text" name="emergency_contact_name" value="{{ patient.emergency_contact_name|default:'' }}" />
+    </label>
+    <label>Emergency Contact Phone
+      <input type="text" name="emergency_contact_phone" value="{{ patient.emergency_contact_phone|default:'' }}" />
+    </label>
+  </div>
+  <button type="submit">Save</button>
+  <a role="button" href="/patients/" class="secondary">Cancel</a>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "core/base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<h2>Appointments</h2>
+<details>
+  <summary>New Appointment</summary>
+  <form method="post" action="/appointments/new/">
+    {% csrf_token %}
+    <div class="grid">
+      <label>Patient
+        <select name="patient" required>
+          {% for p in patients %}
+          <option value="{{ p.id }}">{{ p.first_name }} {{ p.last_name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Doctor
+        <select name="doctor" required>
+          {% for d in doctors %}
+          <option value="{{ d.id }}">{{ d.first_name }} {{ d.last_name }} ({{ d.specialty }})</option>
+          {% endfor %}
+        </select>
+      </label>
+    </div>
+    <div class="grid">
+      <label>Start
+        <input type="datetime-local" name="start_time" required />
+      </label>
+      <label>End
+        <input type="datetime-local" name="end_time" required />
+      </label>
+    </div>
+    <label>Reason
+      <input type="text" name="reason" />
+    </label>
+    <button type="submit">Create</button>
+  </form>
+ </details>
+
+<table>
+  <thead>
+    <tr>
+      <th>When</th>
+      <th>Patient</th>
+      <th>Doctor</th>
+      <th>Status</th>
+      <th>Reason</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for a in appointments %}
+    <tr>
+      <td>{{ a.start_time }}</td>
+      <td>{{ a.patient }}</td>
+      <td>{{ a.doctor }}</td>
+      <td>{{ a.status|title }}</td>
+      <td>{{ a.reason }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No appointments.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

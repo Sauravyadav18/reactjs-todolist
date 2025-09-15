@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Hospital{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <style>
+        header { margin-bottom: 1rem; }
+        .container { max-width: 1100px; }
+        table { width: 100%; }
+        .actions { white-space: nowrap; }
+    </style>
+    {% block extra_head %}{% endblock %}
+    {% load static %}
+</head>
+<body>
+<header class="container">
+    <nav>
+        <ul>
+            <li><strong><a href="/">Hospital</a></strong></li>
+        </ul>
+        <ul>
+            <li><a href="/">Dashboard</a></li>
+            <li><a href="/patients/">Patients</a></li>
+            <li><a href="/doctors/">Doctors</a></li>
+            <li><a href="/appointments/">Appointments</a></li>
+            <li><a href="/invoices/">Billing</a></li>
+            <li><a href="/admin/">Admin</a></li>
+        </ul>
+    </nav>
+    {% block header %}{% endblock %}
+    <hr />
+    {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li>{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</header>
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+</body>
+</html>
